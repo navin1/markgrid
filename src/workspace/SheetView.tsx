@@ -468,6 +468,7 @@ export function SheetView({ doc, active }: { doc: SheetDoc; active: boolean }) {
 
 function SheetMenu({ name, onRename, onDuplicate, onDelete, canDelete }: { name: string; onRename: () => void; onDuplicate: () => void; onDelete: () => void; canDelete: boolean }) {
   const [open, setOpen] = useState(false);
+  const [pos, setPos] = useState({ left: 0, bottom: 0 });
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) return;
@@ -500,13 +501,19 @@ function SheetMenu({ name, onRename, onDuplicate, onDelete, canDelete }: { name:
   );
   return (
     <div className="gm-sheetmenu" ref={ref}>
-      <button type="button" className="gm-tool" aria-label={`Sheet options for ${name}`} aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((o) => !o)} data-testid="sheet-menu">
+      <button type="button" className="gm-tool" aria-label={`Sheet options for ${name}`} aria-haspopup="menu" aria-expanded={open} onClick={(e) => {
+          const r = e.currentTarget.getBoundingClientRect();
+          // The tab strip scrolls horizontally (and therefore clips); anchor the menu to the viewport.
+          setPos({ left: Math.max(4, Math.min(r.left, window.innerWidth - 230)), bottom: window.innerHeight - r.top + 4 });
+          setOpen((o) => !o);
+        }} data-testid="sheet-menu">
         <Icon name="more" />
       </button>
       {open && (
         <ul
           role="menu"
-          className="gm-menu-list gm-menu-up"
+          className="gm-menu-list gm-menu-fixed"
+          style={{ left: pos.left, bottom: pos.bottom }}
           onKeyDown={(e) => {
             const items = Array.from(ref.current?.querySelectorAll<HTMLElement>('[role=menuitem]') ?? []);
             const i = items.indexOf(document.activeElement as HTMLElement);

@@ -179,7 +179,13 @@ export function Grid(props: GridProps) {
     [rowY, colX, indexOfRow],
   );
 
+  // Header clicks / select-all select whole rows or columns: keep the current scroll position.
+  const skipScroll = useRef(false);
   useEffect(() => {
+    if (skipScroll.current) {
+      skipScroll.current = false;
+      return;
+    }
     scrollIntoView(sel.r2, sel.c2);
   }, [sel.r2, sel.c2, scrollIntoView]);
 
@@ -196,7 +202,8 @@ export function Grid(props: GridProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [props.editRequest?.token]);
 
-  useEffect(() => {
+  // Layout effect: focus moves to the editor before the next keystroke is dispatched.
+  useLayoutEffect(() => {
     if (!editing) return;
     const t = editorRef.current;
     if (t) {
@@ -325,6 +332,7 @@ export function Grid(props: GridProps) {
         props.onRedo();
       } else if (k === 'a') {
         e.preventDefault();
+        skipScroll.current = true;
         onSelect({ r: 0, c: 0, r2: sheet.rowCount - 1, c2: sheet.colCount - 1 });
       } else if (k === 'b' || k === 'i' || k === 'u') {
         e.preventDefault();
@@ -400,8 +408,11 @@ export function Grid(props: GridProps) {
       if (!dragging.current) return;
       const { r, c } = cellFromPoint(e.clientX, e.clientY);
       if (dragging.current === 'cells') onSelect({ ...sel, r2: r, c2: c });
-      else if (dragging.current === 'cols') onSelect({ ...sel, c2: c });
-      else onSelect({ ...sel, r2: r });
+      else {
+        skipScroll.current = true;
+        if (dragging.current === 'cols') onSelect({ ...sel, c2: c });
+        else onSelect({ ...sel, r2: r });
+      }
     };
     const onUp = () => {
       dragging.current = null;
@@ -431,6 +442,7 @@ export function Grid(props: GridProps) {
     e.preventDefault();
     if (editing) commit(0, 0);
     scroller.current?.focus({ preventScroll: true });
+    skipScroll.current = true;
     if (e.shiftKey) onSelect({ r: 0, c: sel.c, r2: lastRowIndex, c2: c });
     else onSelect({ r: 0, c, r2: lastRowIndex, c2: c });
     dragging.current = 'cols';
@@ -440,6 +452,7 @@ export function Grid(props: GridProps) {
     e.preventDefault();
     if (editing) commit(0, 0);
     scroller.current?.focus({ preventScroll: true });
+    skipScroll.current = true;
     if (e.shiftKey) onSelect({ r: sel.r, c: 0, r2: r, c2: lastColIndex });
     else onSelect({ r, c: 0, r2: r, c2: lastColIndex });
     dragging.current = 'rows';
@@ -653,6 +666,7 @@ export function Grid(props: GridProps) {
             aria-label="Select all cells"
             onMouseDown={(e) => {
               e.preventDefault();
+              skipScroll.current = true;
               onSelect({ r: 0, c: 0, r2: lastRowIndex, c2: lastColIndex });
             }}
           />

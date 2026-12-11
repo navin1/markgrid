@@ -82,6 +82,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 /* menus */
 .gm-menu { position: relative; }
 .gm-menu-list { position: absolute; z-index: 50; top: calc(100% + 4px); left: 0; min-width: 220px; margin: 0; padding: 4px; list-style: none; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); }
+.gm-menu-list.gm-menu-fixed { position: fixed; top: auto; }
 .gm-menu-list.gm-menu-up { top: auto; bottom: calc(100% + 4px); }
 .gm-menu-list [role='menuitem'] { display: flex; justify-content: space-between; gap: 16px; padding: 7px 10px; border-radius: 5px; cursor: pointer; white-space: nowrap; }
 .gm-menu-list [role='menuitem']:hover, .gm-menu-list [role='menuitem']:focus { background: var(--hover); outline: none; }
@@ -153,6 +154,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .gm-prose pre code { background: none; padding: 0; font-size: 0.88em; }
 .gm-prose hr { border: 0; border-top: 2px solid var(--border); margin: 1.5em 0; }
 .gm-prose img { max-width: 100%; }
+.gm-img-missing { display: inline-block; padding: 0 6px; border: 1px dashed var(--border-strong); border-radius: 4px; color: var(--muted); font-size: 0.9em; }
 .gm-prose table { border-collapse: collapse; }
 .gm-prose th, .gm-prose td { border: 1px solid var(--border-strong); padding: 6px 10px; min-width: 60px; vertical-align: top; position: relative; }
 .gm-prose th { background: var(--grid-head); font-weight: 600; }

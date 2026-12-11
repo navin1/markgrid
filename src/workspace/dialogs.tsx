@@ -155,6 +155,7 @@ export function DialogHost() {
     >
       <form
         method="dialog"
+        noValidate
         onSubmit={(e) => {
           e.preventDefault();
           finish(primary?.value ?? 'ok');

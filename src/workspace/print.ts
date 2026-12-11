@@ -3,6 +3,7 @@
 // "Save as PDF" as the destination. Nothing is written to disk by GridMark itself.
 
 import { DOCUMENT_CSS, HLJS_CSS } from '../markdown/export';
+import { isLoadableImageSrc } from '../markdown/extensions';
 import { renderMarkdown } from '../markdown/parse';
 import { luminance } from '../sheet/colors';
 import { type Sheet, colLabel, colWidth, displayValue, rowHeight, usedRange } from '../sheet/model';
@@ -84,6 +85,14 @@ export function prepareMarkdownPrint(markdown: string, opts: MarkdownPrintOption
   main.className = 'gm-doc';
   // `html` is sanitized by DOMPurify (see sanitize.ts)
   main.innerHTML = html;
+  for (const img of Array.from(main.querySelectorAll('img'))) {
+    if (!isLoadableImageSrc(img.getAttribute('src'))) {
+      const span = document.createElement('span');
+      span.className = 'gm-img-missing';
+      span.textContent = `🖼 ${img.getAttribute('alt') || img.getAttribute('src') || 'image'}`;
+      img.replaceWith(span);
+    }
+  }
   el.replaceChildren(style, main);
   setPageStyle(`@page { size: ${opts.orientation}; margin: ${PAGE_MARGIN_MM}mm; }`);
   return el;

@@ -11,6 +11,20 @@ import { common, createLowlight } from 'lowlight';
 
 const lowlight = createLowlight(common);
 
+/** Images load only from http(s) or data:image URLs. Relative/local paths (which would resolve
+ *  inside the extension) render as a labelled placeholder; the Markdown keeps the original src. */
+export function isLoadableImageSrc(src: unknown): boolean {
+  return typeof src === 'string' && /^(https?:\/\/|data:image\/(png|jpe?g|gif|webp|avif|bmp);)/i.test(src.trim());
+}
+
+const SafeImage = Image.extend({
+  renderHTML({ HTMLAttributes }) {
+    if (isLoadableImageSrc(HTMLAttributes.src)) return ['img', HTMLAttributes];
+    const label = HTMLAttributes.alt || HTMLAttributes.src || 'image';
+    return ['span', { class: 'gm-img-missing', title: `Image not loaded: ${HTMLAttributes.src ?? ''}`, 'data-src': HTMLAttributes.src ?? '' }, `🖼 ${label}`];
+  },
+});
+
 export function editorExtensions(): AnyExtension[] {
   return [
     StarterKit.configure({
@@ -31,6 +45,6 @@ export function editorExtensions(): AnyExtension[] {
     TextStyle,
     Color,
     BackgroundColor,
-    Image.configure({ inline: true, allowBase64: true }),
+    SafeImage.configure({ inline: true, allowBase64: true }),
   ];
 }
