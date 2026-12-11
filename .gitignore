@@ -1,5 +1,46 @@
+# Dependencies
 node_modules/
+
+# Build output (rebuild with `npm run build`; load dist/ as the unpacked extension)
 dist/
+*.tsbuildinfo
+.vite/
+
+# Packaged extension builds
+*.zip
+*.crx
+*.pem
+
+# Test output
 test-results/
 playwright-report/
+blob-report/
+playwright/.cache/
+coverage/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python (fixture generator)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editors and OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
 .DS_Store
+Thumbs.db
+desktop.ini
+
+# Claude Code local settings
+.claude/settings.local.json
