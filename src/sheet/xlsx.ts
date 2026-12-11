@@ -421,7 +421,7 @@ export async function writeXlsx(wb: Workbook): Promise<WriteResult> {
       droppedOnStructural.push(sheet.name);
     } else {
       if (ext.autoFilter) ws.autoFilter = ext.autoFilter as ExcelJS.AutoFilter;
-      if (ext.dataValidations) (ws.dataValidations as unknown as { model: unknown }).model = ext.dataValidations;
+      if (ext.dataValidations) (ws as unknown as { dataValidations: { model: unknown } }).dataValidations.model = ext.dataValidations;
       if (ext.conditionalFormattings)
         (ws as unknown as { conditionalFormattings: unknown[] }).conditionalFormattings = ext.conditionalFormattings;
     }

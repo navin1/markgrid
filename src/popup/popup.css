@@ -1,0 +1,40 @@
+:root {
+  --bg: #ffffff;
+  --fg: #1b1f24;
+  --muted: #57606a;
+  --border: #c9d1d9;
+  --accent: #1d4ed8;
+  --accent-fg: #ffffff;
+  --hover: #eef2f7;
+  --danger: #b42318;
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --bg: #16191d;
+  --fg: #e8eaed;
+  --muted: #a5adb7;
+  --border: #3a414a;
+  --accent: #6ea0ff;
+  --accent-fg: #0b1220;
+  --hover: #232830;
+  --danger: #ff8a80;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.4 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+.popup { width: 300px; padding: 14px; display: grid; gap: 12px; }
+.popup-header { display: flex; gap: 10px; align-items: center; }
+.popup-header h1 { font-size: 16px; margin: 0; }
+.popup-header p { margin: 0; color: var(--muted); font-size: 12px; }
+.popup-actions { display: grid; gap: 6px; }
+button { font: inherit; cursor: pointer; border: 1px solid var(--border); background: var(--bg); color: var(--fg); border-radius: 6px; padding: 8px 10px; text-align: left; }
+button:hover { background: var(--hover); }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+button.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 600; }
+.popup-url { display: grid; gap: 6px; border-top: 1px solid var(--border); padding-top: 10px; }
+.popup-url label { font-weight: 600; font-size: 13px; }
+.popup-url .row { display: flex; gap: 6px; }
+.popup-url input { flex: 1; min-width: 0; font: inherit; padding: 7px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--fg); }
+.popup-url button { text-align: center; }
+.hint { margin: 0; color: var(--muted); font-size: 12px; }
+.error { margin: 0; color: var(--danger); font-size: 12px; }

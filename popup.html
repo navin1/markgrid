@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GridMark</title>
+    <link rel="icon" href="/icons/icon16.png" />
+    <script type="module" src="./src/popup/popup.ts"></script>
+  </head>
+  <body>
+    <main class="popup" aria-labelledby="popup-title">
+      <header class="popup-header">
+        <img src="/icons/icon48.png" alt="" width="28" height="28" />
+        <div>
+          <h1 id="popup-title">GridMark</h1>
+          <p>Markdown &amp; spreadsheets, locally</p>
+        </div>
+      </header>
+      <nav class="popup-actions" aria-label="Quick actions">
+        <button type="button" data-action="open-workspace" class="primary">Open Workspace</button>
+        <button type="button" data-action="new-markdown">New Markdown</button>
+        <button type="button" data-action="new-sheet">New Spreadsheet</button>
+        <button type="button" data-action="open-file">Open File…</button>
+      </nav>
+      <form id="url-form" class="popup-url" novalidate>
+        <label for="url-input">Open from URL</label>
+        <div class="row">
+          <input id="url-input" name="url" type="url" inputmode="url" placeholder="https://example.com/data.csv" autocomplete="off" spellcheck="false" />
+          <button type="submit">Open</button>
+        </div>
+        <p id="url-error" class="error" role="alert" hidden></p>
+        <p class="hint">GridMark asks for access to that site only after you confirm in the workspace.</p>
+      </form>
+    </main>
+  </body>
+</html>

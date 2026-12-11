@@ -210,7 +210,6 @@ export function serializeInline(nodes: PMNode[] = [], ctx: { inTable?: boolean }
 
     closeTo(keep);
     out += pendingWs + lead;
-    pendingWs = '';
     for (const m of marks.slice(keep)) {
       if (m.type === 'code') continue;
       out += openMark(m);

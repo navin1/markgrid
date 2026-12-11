@@ -1,7 +1,6 @@
 // Markdown → sanitized HTML (for the visual editor, previews and exports).
 
-import MarkdownIt from 'markdown-it';
-import type Token from 'markdown-it/lib/token.mjs';
+import MarkdownItFactory, { type MarkdownIt, type StateCore, type Token } from 'markdown-it';
 import hljs from 'highlight.js/lib/common';
 import { escapeHtml, sanitizeHtml } from './sanitize';
 
@@ -21,7 +20,7 @@ export function splitFrontMatter(src: string): SplitMarkdown {
 
 /** GitHub-style task lists → TipTap's `ul[data-type=taskList] > li[data-type=taskItem]`. */
 function taskListPlugin(md: MarkdownIt) {
-  md.core.ruler.after('inline', 'gridmark-task-lists', (state) => {
+  md.core.ruler.after('inline', 'gridmark-task-lists', (state: StateCore) => {
     const tokens = state.tokens;
     const listStack: { open: Token; items: Token[]; allTasks: boolean }[] = [];
     for (let i = 0; i < tokens.length; i++) {
@@ -71,7 +70,7 @@ function taskListPlugin(md: MarkdownIt) {
 }
 
 export function createMarkdownIt(opts: { highlight?: boolean } = {}): MarkdownIt {
-  const md = new MarkdownIt({ html: true, linkify: false, typographer: false, breaks: false });
+  const md = new MarkdownItFactory({ html: true, linkify: false, typographer: false, breaks: false });
   md.use(taskListPlugin);
   if (opts.highlight) {
     md.set({
