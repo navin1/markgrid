@@ -63,6 +63,11 @@ describe('Markdown parse → render', () => {
 });
 
 describe('HTML sanitization', () => {
+  it('reports nothing removed for clean Markdown (no spurious safety warning)', () => {
+    expect(renderMarkdown('hello').removed).toEqual([]);
+    expect(renderMarkdown(fixture('sample.md')).removed).toEqual([]);
+  });
+
   it('removes scripts, event handlers, iframes and javascript: URLs and reports what was removed', () => {
     const { html, removed } = renderMarkdown(fixture('unsafe.md'));
     expect(html).not.toMatch(/<script|onerror|<iframe|href="javascript:|position|background-image|evil\.test/i);

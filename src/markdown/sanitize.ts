@@ -84,6 +84,9 @@ const CONFIG: Config = {
 };
 
 const BENIGN_REMOVALS = new Set(['rel']);
+// DOMPurify parses into its own document and lists the wrapper elements in `removed` even for
+// clean input; they are never part of the rendered output, so they are not worth a warning.
+const WRAPPER_ELEMENTS = new Set(['html', 'head', 'body']);
 
 export function sanitizeHtml(html: string): SanitizeResult {
   installHooks();
@@ -94,7 +97,7 @@ export function sanitizeHtml(html: string): SanitizeResult {
       if (!BENIGN_REMOVALS.has(r.attribute.name)) removed.add(`${r.attribute.name} attribute`);
     } else if (r.element) {
       const n = r.element.nodeName.toLowerCase();
-      if (n !== '#text' && n !== '#comment') removed.add(`<${n}>`);
+      if (n !== '#text' && n !== '#comment' && !WRAPPER_ELEMENTS.has(n)) removed.add(`<${n}>`);
     }
   }
   return { html: clean, removed: [...removed] };
